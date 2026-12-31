@@ -9,98 +9,140 @@
   body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;padding:20px;color:#333;overflow-x:hidden;transition:.5s;
        background:linear-gradient(160deg,#fff7e6,#ffe3ec)}
   body.noche{background:linear-gradient(160deg,#0f0f2e,#3a1740);color:#eee}
-  body.noche #carta{background:#1e1e3f;color:#eee}
+  body.noche .tarjeta{background:#1e1e3f;color:#eee}
   body.noche .foto{background:#2a2a52;color:#ffb3c6}
+  body.noche .opcion{background:#2a2a52;color:#eee}
   canvas{position:fixed;inset:0;pointer-events:none;z-index:10}
 
   #modo{position:fixed;top:16px;right:16px;z-index:20;border:0;border-radius:999px;
         padding:10px 16px;font-size:20px;cursor:pointer;background:#fff;box-shadow:0 4px 15px rgba(0,0,0,.2)}
 
-  #sobre{text-align:center;cursor:pointer;animation:flotar 2s ease-in-out infinite}
-  #sobre .emoji{font-size:110px}
-  @keyframes flotar{50%{transform:translateY(-12px)}}
+  .tarjeta{background:#fffdf7;max-width:520px;width:100%;padding:32px 28px;
+           border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);transition:.5s}
+  .seccion{display:none}
+  .seccion.activa{display:block;animation:entrar .4s}
+  @keyframes entrar{from{opacity:0;transform:translateY(15px)}}
 
-  #carta{display:none;background:#fffdf7;max-width:520px;width:100%;padding:32px 28px;
-         border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);transition:.5s}
+  h1,h2{text-align:center}
+  .sobre{text-align:center;font-size:80px;animation:flotar 2s ease-in-out infinite}
+  @keyframes flotar{50%{transform:translateY(-10px)}}
+
+  .opcion{display:block;width:100%;text-align:left;background:#ffe3ec;border:0;border-radius:16px;
+          padding:18px 20px;margin:12px 0;font-size:18px;cursor:pointer;font-family:inherit}
+  .opcion:active{transform:scale(.98)}
+  .volver{background:none;border:0;color:#e5989b;font-size:16px;cursor:pointer;padding:0;margin-bottom:10px}
+
   .fecha{text-align:right;font-size:14px;opacity:.6}
-  h1{text-align:center;margin:8px 0}
   .dibujo{text-align:center;font-size:42px}
   p,ol{line-height:1.6;font-size:17px}
   .firma{text-align:right;font-style:italic}
   .pd{font-size:14px;opacity:.75}
+  .centro{text-align:center}
 
-  .foto{margin-top:24px;height:300px;border:3px dashed #e5989b;border-radius:16px;display:grid;
+  .foto{margin-top:20px;height:300px;border:3px dashed #e5989b;border-radius:16px;display:grid;
         place-items:center;text-align:center;cursor:pointer;overflow:hidden;background:#fff;color:#b56576;padding:16px}
   .foto img{width:100%;height:100%;object-fit:cover}
   input{display:none}
 
-  .seccion{text-align:center;margin-top:30px}
-  button{border:0;border-radius:999px;padding:14px 26px;font-size:16px;cursor:pointer;margin:6px}
-  .rosa{background:#e5989b;color:#fff;font-weight:bold}
-  #razon{min-height:56px;font-size:18px;color:#b56576;font-weight:bold;padding:0 10px}
+  button.rosa{border:0;border-radius:999px;padding:14px 26px;font-size:16px;cursor:pointer;
+              background:#e5989b;color:#fff;font-weight:bold;margin:6px}
+  #razon{min-height:56px;font-size:18px;color:#b56576;font-weight:bold}
   body.noche #razon{color:#ffb3c6}
 
-  .pregunta{text-align:center;margin-top:10px;position:relative;min-height:140px}
-  #no{background:#eee;position:absolute;transition:.15s}
+  .pregunta{text-align:center;position:relative;min-height:150px}
+  #no{background:#eee;border:0;border-radius:999px;padding:14px 26px;font-size:16px;
+      position:absolute;cursor:pointer;transition:.15s}
   #respuesta{font-size:19px;color:#b56576;font-weight:bold}
-  #secreto{display:none;background:#fff3cd;color:#333;padding:14px;border-radius:12px;text-align:center}
+  #secretoTexto{background:#fff3cd;color:#333;padding:16px;border-radius:12px;text-align:center}
 </style>
 </head>
 <body class="noche">
 <canvas id="fuegos"></canvas>
 <button id="modo" onclick="cambiarModo()">☀️</button>
 
-<div id="sobre" onclick="abrir()">
-  <div class="emoji">💌</div>
-  <h2>Para vos</h2>
-  <p>Tocá para abrirlo</p>
-</div>
+<main class="tarjeta">
 
-<main id="carta">
-  <div class="fecha">31/12/2026</div>
-  <div class="dibujo">🥂 ✨ 🎆</div>
-  <h1>Balance de fin de año</h1>
+  <!-- MENÚ -->
+  <section id="menu" class="seccion activa">
+    <div class="sobre">💌</div>
+    <h1>Para vos</h1>
+    <p class="centro">¿Qué querés abrir?</p>
+    <button class="opcion" onclick="ir('carta')">💌 &nbsp;La carta</button>
+    <button class="opcion" onclick="ir('razones')">💖 &nbsp;Razones</button>
+    <button class="opcion" onclick="ir('fotoSec')">📸 &nbsp;Nuestra foto</button>
+    <button class="opcion" onclick="ir('pregunta')">❓ &nbsp;Una pregunta</button>
+    <button class="opcion" onclick="ir('secreto')">🤫 &nbsp;El secreto</button>
+  </section>
 
-  <p>Revisé todo mi 2026 y tengo que hacer un reclamo.</p>
-  <p>Estuve 11 meses tranqui, sin novedades importantes... y aparecés vos en diciembre a arruinarme el promedio.</p>
-  <p>Ahora termino el año sonriendo por el celular como un tonto, pensando qué ponerme para verte y ensayando qué decirte sin sonar nervioso. Muy mal lo tuyo.</p>
+  <!-- CARTA -->
+  <section id="carta" class="seccion">
+    <button class="volver" onclick="ir('menu')">← Volver al menú</button>
+    <div class="fecha">31/12/2026</div>
+    <div class="dibujo">🥂 ✨ 🎆</div>
+    <h2>Balance de fin de año</h2>
+    <p>Revisé todo mi 2026 y tengo que hacer un reclamo.</p>
+    <p>Estuve 11 meses tranqui, sin novedades importantes... y aparecés vos en diciembre a arruinarme el promedio.</p>
+    <p>Ahora termino el año sonriendo por el celular como un tonto, pensando qué ponerme para verte y ensayando qué decirte sin sonar nervioso. Muy mal lo tuyo.</p>
+    <p>Así que para el 2027 pido oficialmente:</p>
+    <ol>
+      <li>Que te vaya hermoso en todo.</li>
+      <li>Que tengas salud, plata y cero dramas.</li>
+      <li>Y que sigas apareciendo en mis días, porque me gustó mucho conocerte.</li>
+    </ol>
+    <p><strong>Feliz Año Nuevo ✨</strong></p>
+    <p class="firma">Atentamente: el que ya está pensando<br>en la próxima vez que te vea</p>
+    <p class="pd">P.D.: Esto no se lo mandé a nadie más, eh.</p>
+  </section>
 
-  <p>Así que para el 2027 pido oficialmente:</p>
-  <ol>
-    <li>Que te vaya hermoso en todo.</li>
-    <li>Que tengas salud, plata y cero dramas.</li>
-    <li>Y que sigas apareciendo en mis días, porque me gustó mucho conocerte.</li>
-  </ol>
+  <!-- RAZONES -->
+  <section id="razones" class="seccion">
+    <button class="volver" onclick="ir('menu')">← Volver al menú</button>
+    <h2>💖 Razones</h2>
+    <p class="centro">por las que me gustó conocerte</p>
+    <p id="razon" class="centro">Tocá el botón, tengo varias...</p>
+    <p class="centro"><button class="rosa" onclick="otraRazon()">Otra razón</button></p>
+  </section>
 
-  <p><strong>Feliz Año Nuevo ✨</strong></p>
-  <p class="firma">Atentamente: el que ya está pensando<br>en la próxima vez que te vea</p>
-  <p class="pd">P.D.: Esto no se lo mandé a nadie más, eh.</p>
+  <!-- FOTO -->
+  <section id="fotoSec" class="seccion">
+    <button class="volver" onclick="ir('menu')">← Volver al menú</button>
+    <h2>📸 Nuestra foto</h2>
+    <label class="foto" id="foto">
+      <span>📸<br><br>Acá va nuestra primera foto del 2027<br><small>(tocá para subirla)</small></span>
+      <input type="file" accept="image/*" id="inputFoto">
+    </label>
+  </section>
 
-  <div class="seccion">
-    <h3>💌 Razones por las que me gustó conocerte</h3>
-    <p id="razon">Tocá el botón, tengo varias...</p>
-    <button class="rosa" onclick="otraRazon()">Otra razón</button>
-  </div>
+  <!-- PREGUNTA -->
+  <section id="pregunta" class="seccion">
+    <button class="volver" onclick="ir('menu')">← Volver al menú</button>
+    <div class="pregunta">
+      <h2>¿Nos vemos en 2027?</h2>
+      <button class="rosa" onclick="dijoSi()">Sí 💖</button>
+      <button id="no">No</button>
+      <p id="respuesta"></p>
+    </div>
+  </section>
 
-  <label class="foto" id="foto">
-    <span>📸<br><br>Acá va nuestra primera foto del 2027<br><small>(tocá para subirla)</small></span>
-    <input type="file" accept="image/*" id="inputFoto">
-  </label>
+  <!-- SECRETO -->
+  <section id="secreto" class="seccion">
+    <button class="volver" onclick="ir('menu')">← Volver al menú</button>
+    <h2>🤫 El secreto</h2>
+    <p id="secretoTexto">Ya pensé como 3 planes para enero.<br>Solo falta que digas que sí.</p>
+  </section>
 
-  <div class="pregunta">
-    <h3>¿Nos vemos en 2027?</h3>
-    <button class="rosa" onclick="dijoSi()">Sí 💖</button>
-    <button id="no">No</button>
-    <p id="respuesta"></p>
-  </div>
-
-  <p style="text-align:center">
-    <button onclick="document.getElementById('secreto').style.display='block'">🤫 Tocá si querés un secreto</button>
-  </p>
-  <p id="secreto">Ya pensé como 3 planes para enero.<br>Solo falta que digas que sí.</p>
 </main>
 
 <script>
+// NAVEGACIÓN DEL MENÚ
+function ir(id){
+  document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('activa'));
+  document.getElementById(id).classList.add('activa');
+  window.scrollTo(0,0);
+  explotar();
+}
+
+// MODO NOCHE / DÍA
 function cambiarModo(){
   document.body.classList.toggle('noche');
   document.getElementById('modo').textContent =
@@ -108,12 +150,7 @@ function cambiarModo(){
   if(document.body.classList.contains('noche')) explotar();
 }
 
-function abrir(){
-  document.getElementById('sobre').style.display='none';
-  document.getElementById('carta').style.display='block';
-  for(let i=0;i<5;i++) setTimeout(explotar,i*250);
-}
-
+// RAZONES
 const razones=[
   'Razón 1: tu risa. Es contagiosa, no vale.',
   'Razón 2: cómo contás las cosas, me quedo escuchando.',
@@ -127,6 +164,7 @@ function otraRazon(){
   i++; explotar();
 }
 
+// FOTO
 const input=document.getElementById('inputFoto'), foto=document.getElementById('foto');
 input.addEventListener('change',()=>{
   if(!input.files[0])return;
@@ -135,10 +173,11 @@ input.addEventListener('change',()=>{
   foto.innerHTML=''; foto.append(img,input);
 });
 
+// BOTÓN QUE SE ESCAPA
 const no=document.getElementById('no');
 function escapar(){
   no.style.left=Math.random()*65+'%';
-  no.style.top=45+Math.random()*60+'px';
+  no.style.top=70+Math.random()*60+'px';
 }
 no.addEventListener('mouseover',escapar);
 no.addEventListener('touchstart',e=>{e.preventDefault();escapar();});
@@ -149,6 +188,7 @@ function dijoSi(){
   for(let i=0;i<8;i++) setTimeout(explotar,i*200);
 }
 
+// FUEGOS ARTIFICIALES
 const c=document.getElementById('fuegos'), x=c.getContext('2d');
 let particulas=[];
 function medir(){c.width=innerWidth;c.height=innerHeight}
