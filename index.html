@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para vos ✨</title>
+<title>Te tengo una sorpresa 💌</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:Georgia,serif;padding:20px;color:#333;overflow-x:hidden;transition:.5s;
@@ -16,19 +16,29 @@
 
   #modo{position:fixed;top:16px;right:16px;z-index:20;border:0;border-radius:999px;
         padding:10px 16px;font-size:20px;cursor:pointer;background:#fff;box-shadow:0 4px 15px rgba(0,0,0,.2)}
+  #musicaBtn{position:fixed;top:16px;left:16px;z-index:20;border:0;border-radius:999px;
+        padding:10px 16px;font-size:20px;cursor:pointer;background:#fff;box-shadow:0 4px 15px rgba(0,0,0,.2);display:none}
 
-  .tarjeta{background:#fffdf7;max-width:520px;width:100%;padding:32px 28px;
+  /* INICIO SORPRESA */
+  #inicio{text-align:center;cursor:pointer;color:#fff}
+  body:not(.noche) #inicio{color:#333}
+  #inicio .cartaEmoji{font-size:130px;animation:flotar 2s ease-in-out infinite, latir 1.6s ease-in-out infinite}
+  @keyframes flotar{50%{transform:translateY(-12px)}}
+  @keyframes latir{50%{scale:1.06}}
+  #inicio h1{font-size:34px;margin:10px 0 6px}
+  #inicio p{opacity:.85;animation:parpadeo 1.8s infinite}
+  @keyframes parpadeo{50%{opacity:.4}}
+
+  .tarjeta{display:none;background:#fffdf7;max-width:520px;width:100%;padding:32px 28px;
            border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);transition:.5s}
   .seccion{display:none}
   .seccion.activa{display:block;animation:entrar .4s}
   @keyframes entrar{from{opacity:0;transform:translateY(15px)}}
 
   h1,h2{text-align:center}
-  .sobre{text-align:center;font-size:80px;animation:flotar 2s ease-in-out infinite}
-  @keyframes flotar{50%{transform:translateY(-10px)}}
-
+  .sobre{text-align:center;font-size:70px}
   .opcion{display:block;width:100%;text-align:left;background:#ffe3ec;border:0;border-radius:16px;
-          padding:18px 20px;margin:12px 0;font-size:18px;cursor:pointer;font-family:inherit}
+          padding:18px 20px;margin:12px 0;font-size:18px;cursor:pointer;font-family:inherit;color:#333}
   .opcion:active{transform:scale(.98)}
   .volver{background:none;border:0;color:#e5989b;font-size:16px;cursor:pointer;padding:0;margin-bottom:10px}
 
@@ -51,7 +61,7 @@
 
   .pregunta{text-align:center;position:relative;min-height:150px}
   #no{background:#eee;border:0;border-radius:999px;padding:14px 26px;font-size:16px;
-      position:absolute;cursor:pointer;transition:.15s}
+      position:absolute;cursor:pointer;transition:.15s;color:#333}
   #respuesta{font-size:19px;color:#b56576;font-weight:bold}
   #secretoTexto{background:#fff3cd;color:#333;padding:16px;border-radius:12px;text-align:center}
 </style>
@@ -59,8 +69,19 @@
 <body class="noche">
 <canvas id="fuegos"></canvas>
 <button id="modo" onclick="cambiarModo()">☀️</button>
+<button id="musicaBtn" onclick="pausarMusica(event)">🎵</button>
 
-<main class="tarjeta">
+<!-- LA CANCIÓN: subí tu archivo como cancion.mp3 -->
+<audio id="cancion" src="cancion.mp3" loop preload="auto"></audio>
+
+<!-- INICIO -->
+<div id="inicio" onclick="entrar()">
+  <div class="cartaEmoji">💌</div>
+  <h1>Te tengo una sorpresa</h1>
+  <p>Tocá la carta para entrar ✨</p>
+</div>
+
+<main class="tarjeta" id="tarjeta">
 
   <!-- MENÚ -->
   <section id="menu" class="seccion activa">
@@ -134,6 +155,28 @@
 </main>
 
 <script>
+// ENTRAR DESDE LA SORPRESA
+function entrar(){
+  document.getElementById('inicio').style.display='none';
+  document.getElementById('tarjeta').style.display='block';
+  document.getElementById('musicaBtn').style.display='block';
+
+  const cancion=document.getElementById('cancion');
+  cancion.volume=0.7;
+  cancion.play().catch(()=>{});
+
+  for(let i=0;i<6;i++) setTimeout(explotar,i*250);
+}
+
+// PAUSAR / SEGUIR LA MÚSICA
+function pausarMusica(e){
+  e.stopPropagation();
+  const cancion=document.getElementById('cancion');
+  const btn=document.getElementById('musicaBtn');
+  if(cancion.paused){ cancion.play(); btn.textContent='🎵'; }
+  else{ cancion.pause(); btn.textContent='🔇'; }
+}
+
 // NAVEGACIÓN DEL MENÚ
 function ir(id){
   document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('activa'));
